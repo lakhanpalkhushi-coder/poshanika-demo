@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>POSHANIKA AI Saathi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4fbf9;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 420px;
+      margin: auto;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      background: #ff8fa3;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input, select {
+      padding: 8px;
+      margin: 6px;
+      width: 85%;
+    }
+    video, canvas {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff6f61;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="logo">🌸 POSHANIKA</div>
+  <p>AI Saathi for High-Risk Babies</p>
+
+  <select id="lang">
+    <option>English</option>
+    <option>Hindi</option>
+  </select>
+
+  <br>
+
+  <input placeholder="Baby Name"><br>
+  <input placeholder="Birth Weight (kg)"><br>
+
+  <button onclick="startMic()">🎤 Voice Input</button>
+  <p id="voiceText"></p>
+
+  <button onclick="startCamera()">📷 Start Camera</button>
+  <video id="video" autoplay></video>
+  <canvas id="canvas"></canvas>
+  <br>
+
+  <button onclick="showRisk()">Check Risk</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+function startMic() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.onresult = function(event) {
+    document.getElementById("voiceText").innerText =
+      "Voice captured: " + event.results[0][0].transcript;
+  };
+  recognition.start();
+}
+
+function startCamera() {
+  navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+      document.getElementById("video").srcObject = stream;
+    });
+}
+
+function showRisk() {
+  const lang = document.getElementById("lang").value;
+  const result = document.getElementById("result");
+
+  if (lang === "Hindi") {
+    result.innerText = "⚠️ High Risk — Jaldi monitoring recommended";
+  } else {
+    result.innerText = "⚠️ High Risk — Early monitoring recommended";
+  }
+}
+</script>
+
+</body>
+</html>
